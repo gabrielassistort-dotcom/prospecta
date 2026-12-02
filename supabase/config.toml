@@ -1,0 +1,45 @@
+project_id = "sgxokuhgcvwrtxqhgzhf"
+
+# Functions públicas: quem chama não tem JWT do Supabase. A origem é provada de outro jeito.
+# flow-webhook: a Evolution entrega as mensagens que chegam no WhatsApp.
+[functions.flow-webhook]
+verify_jwt = false
+
+# unsubscribe: link do rodapé e List-Unsubscribe (token por contato).
+[functions.unsubscribe]
+verify_jwt = false
+
+# resend-webhook: eventos do Resend, com assinatura Svix conferida pelo segredo em app_secrets.
+[functions.resend-webhook]
+verify_jwt = false
+
+# apollo-phone-webhook: o Apollo entrega o celular pedido no bulk_match; ?token= conferido contra app_secrets.
+[functions.apollo-phone-webhook]
+verify_jwt = false
+
+# Rotinas do pg_cron. O cron assina com a cron_function_key do Vault (hex, não é JWT), então o gateway não pode
+# exigir JWT; a porta é requireUserOrService dentro de cada function (usuário logado, service role ou chave do cron).
+[functions.check-flow-timeouts]
+verify_jwt = false
+
+[functions.broadcast-resume]
+verify_jwt = false
+
+[functions.followup-processor]
+verify_jwt = false
+
+[functions.followup-enroller]
+verify_jwt = false
+
+[functions.check-instances-status]
+verify_jwt = false
+
+[functions.reply-alerts]
+verify_jwt = false
+
+[functions.lead-search-recurring]
+verify_jwt = false
+
+# nina-reply-webhook: a Nina avisa que o lead respondeu; ?token= conferido contra app_secrets.
+[functions.nina-reply-webhook]
+verify_jwt = false

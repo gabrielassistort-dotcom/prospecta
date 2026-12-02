@@ -1,0 +1,34 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Artefatos locais do AIDesigner (referência visual, não é código do app)
+.aidesigner/
+
+# Playwright (E2E)
+e2e/test-results/
+playwright-report/
+
+# O build do Lovable lê o .env do repositório (VITE_* públicas). O ignore global desta máquina esconde .env.
+!.env
